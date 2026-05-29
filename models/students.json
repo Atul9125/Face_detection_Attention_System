@@ -1,0 +1,146 @@
+{
+  "1234ME654321": {
+    "naam": "Mohit baba",
+    "enrollment": "1234ME654321",
+    "branch": "ME",
+    "year": "3",
+    "section": "C",
+    "phone": "+91 86510 97341",
+    "email": "akshaw9135@gmail.com",
+    "folder": "Mohit_baba_1234ME654321"
+  },
+  "1234ME654322": {
+    "naam": "Mohit tiwari",
+    "enrollment": "1234ME654322",
+    "branch": "ME",
+    "year": "3",
+    "section": "B",
+    "phone": "+91 86510 97341",
+    "email": "akshaw9135@gmail.com",
+    "folder": "Mohit_tiwari_1234ME654322"
+  },
+  "1234ME654323": {
+    "naam": "Amit Kumar",
+    "enrollment": "1234ME654323",
+    "branch": "ME",
+    "year": "3",
+    "section": "B",
+    "phone": "+91 86510 97341",
+    "email": "amitkr121@gmail.com",
+    "folder": "Amit_Kumar_1234ME654323"
+  },
+  "4321ME654325": {
+    "naam": "Muskan khan",
+    "enrollment": "4321ME654325",
+    "branch": "ME",
+    "year": "2",
+    "section": "B",
+    "phone": "+91 86510 97341",
+    "email": "akshaw9135@gmail.com",
+    "folder": "Muskan_khan_4321ME654325"
+  },
+  "4321IT654321": {
+    "naam": "Rohit Kumar",
+    "enrollment": "4321IT654321",
+    "branch": "IT",
+    "year": "3",
+    "section": "C",
+    "phone": "7780049347",
+    "email": "rohitkush124@gmail.com",
+    "folder": "Rohit_Kumar_4321IT654321"
+  },
+  "4321CS654321": {
+    "naam": "Nitish Kushwaha",
+    "enrollment": "4321CS654321",
+    "branch": "CSE",
+    "year": "3",
+    "section": "A",
+    "phone": "8651097341",
+    "email": "akshaw9135@gmail.com",
+    "folder": "Nitish_Kushwaha_4321CS654321"
+  },
+  "4321CS654322": {
+    "naam": "Nitish Kushwaha",
+    "enrollment": "4321CS654322",
+    "branch": "CSE",
+    "year": "3",
+    "section": "B",
+    "phone": "+91 86510 97341",
+    "email": "akshaw9135@gmail.com",
+    "parent_email": "",
+    "parent_phone": "",
+    "folder": "Nitish_Kushwaha_4321CS654322"
+  },
+  "4321EC654321": {
+    "naam": "Vinod kumar",
+    "enrollment": "4321EC654321",
+    "branch": "ECE",
+    "year": "2",
+    "section": "B",
+    "phone": "8651097341",
+    "email": "akshaw9135@gmail.com",
+    "parent_email": "",
+    "parent_phone": "",
+    "folder": "Vinod_kumar_4321EC654321"
+  },
+  "4321CS654329": {
+    "naam": "Alok Kumar",
+    "enrollment": "4321CS654329",
+    "branch": "CSE",
+    "year": "4",
+    "section": "A",
+    "phone": "8651097341",
+    "email": "akshaw9135@gmail.com",
+    "parent_email": "",
+    "parent_phone": "",
+    "folder": "Alok_Kumar_4321CS654329"
+  },
+  "4321CS654320": {
+    "naam": "Ajay Kumar",
+    "enrollment": "4321CS654320",
+    "branch": "CSE",
+    "year": "3",
+    "section": "A",
+    "phone": "8651097341",
+    "email": "akshaw9135@gmail.com",
+    "parent_email": "",
+    "parent_phone": "",
+    "folder": "Ajay_Kumar_4321CS654320"
+  },
+  "4321CS654325": {
+    "naam": "pooja yadav",
+    "enrollment": "4321CS654325",
+    "branch": "CSE",
+    "year": "4",
+    "section": "B",
+    "phone": "+91 86510 97341",
+    "email": "akshaw9135@gmail.com",
+    "parent_email": "akshaw3982@gmail.com",
+    "parent_phone": "7667855770",
+    "folder": "pooja_yadav_4321CS654325"
+  },
+  "4321CS654327": {
+    "naam": "Mamta Yadav",
+    "enrollment": "4321CS654327",
+    "branch": "CSE",
+    "year": "2",
+    "section": "B",
+    "phone": "0987654321",
+    "email": "akshaw9135@gmail.com",
+    "parent_email": "akshaw3982@gmail.com",
+    "parent_phone": "8651579715",
+    "folder": "Mamta_Yadav_4321CS654327"
+  },
+  "4321ME654328": {
+    "naam": "Ankit Kumar",
+    "enrollment": "4321ME654328",
+    "branch": "ME",
+    "year": "2",
+    "section": "B",
+    "phone": "7307658336",
+    "email": "dolearnand@gmail.com",
+    "parent_email": "ankitkumarr7307658336@gmail.com",
+    "parent_phone": "0987654321",
+    "folder": "Ankit_Kumar_4321ME654328"
+  }
+}

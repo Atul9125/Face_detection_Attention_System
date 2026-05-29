@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Attendance System</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:,">   <!-- ← YE ADD KARO -->
+</head>
+<body>
+
+<!-- Navbar -->
+{% include "navbar.html" %}
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Face Attendance System</h1>
+        <p class="subtitle">Student Registration</p>
+    </div>
+
+    <!-- Registration Form -->
+    <div class="form-box">
+
+        <div class="form-row">
+            <div class="input-group">
+                <label>Naam <span class="required">*</span></label>
+                <input type="text" id="naam" placeholder="Pura naam likhein">
+            </div>
+            <div class="input-group">
+                <label>Enrollment No <span class="required">*</span></label>
+                <input type="text" id="enrollment" placeholder="Jaise: 0101CS211001">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="input-group">
+                <label>Branch <span class="required">*</span></label>
+                <select id="branch">
+                    <option value="">-- Branch chunein --</option>
+                    <option value="CSE">CSE — Computer Science</option>
+                    <option value="IT">IT — Information Technology</option>
+                    <option value="ECE">ECE — Electronics</option>
+                    <option value="ME">ME — Mechanical</option>
+                    <option value="Civil">Civil Engineering</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Year <span class="required">*</span></label>
+                <select id="year">
+                    <option value="">-- Year chunein --</option>
+                    <option value="1">1st Year</option>
+                    <option value="2">2nd Year</option>
+                    <option value="3">3rd Year</option>
+                    <option value="4">4th Year</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="input-group">
+                <label>Section <span class="required">*</span></label>
+                <select id="section">
+                    <option value="">-- Section chunein --</option>
+                    <option value="A">Section A</option>
+                    <option value="B">Section B</option>
+                    <option value="C">Section C</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Student Phone</label>
+                <input type="tel" id="phone" placeholder="Student ka number">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="input-group">
+                <label>Student Email</label>
+                <input type="email" id="email"
+                    placeholder="Student ka email">
+            </div>
+            <div class="input-group">
+                <label>Parents Ka Email <span class="required">*</span></label>
+                <input type="email" id="parentEmail"
+                    placeholder="Notification yahaan jaayegi">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="input-group full-width">
+                <label>Parents Ka Phone</label>
+                <input type="tel" id="parentPhone"
+                    placeholder="Parents ka WhatsApp number">
+            </div>
+        </div>
+
+        <!-- Error message -->
+        <p class="error-msg" id="errorMsg"></p>
+
+        <button class="btn-register" onclick="startRegistration()">
+            📷 Register Karo — Camera Shuru Hoga
+        </button>
+
+    </div>
+
+    <!-- Camera Section -->
+    <div class="camera-box" id="cameraBox" style="display:none">
+
+        <div class="camera-header">
+            <h3 id="studentName">Student ka naam</h3>
+            <p>Oval ke andar chehra rakhein — 15 photos automatic hongi</p>
+        </div>
+
+        <div class="video-wrap">
+            <video id="video" autoplay playsinline></video>
+            <div class="oval-guide"></div>
+            <div class="flash" id="flash"></div>
+        </div>
+
+        <div class="progress-wrap">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p id="status">Camera shuru ho raha hai...</p>
+
+        <div id="thumbnails"></div>
+
+        <button class="btn-cancel" onclick="cancelRegistration()">
+            ✖ Cancel
+        </button>
+
+        <!-- Incomplete warning box -->
+        <div class="incomplete-box" id="incompleteBox" style="display:none">
+            <div class="incomplete-icon">⚠️</div>
+            <h3 id="incompleteTitle">Photos Adhuri Reh Gayi!</h3>
+            <p>Abhi tak sirf <strong id="gotCount">0</strong> photos li gayi hain</p>
+            <div class="incomplete-progress">
+                <div class="incomplete-bar" id="incompleteBar"></div>
+            </div>
+            <p class="incomplete-sub">
+                <strong id="remainCount">0</strong> aur photos chahiye!
+            </p>
+            <div class="btn-row" style="margin-top:16px">
+                <button class="btn-retry" onclick="retryCapture()">
+                    📷 Baaki Photos Lo
+                </button>
+                <button class="btn-cancel" onclick="cancelRegistration()">
+                    ✖ Shuru Se Karo
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-box" id="successBox" style="display:none">
+        <h3>✅ Registration Complete!</h3>
+        <p id="successMsg"></p>
+        <button class="btn-register" onclick="resetForm()">
+            + Aur Student Register Karo
+        </button>
+    </div>
+
+</div>
+
+<script src="/static/camera.js"></script>
+<script>
+    document.getElementById('nav-register').classList.add('active');
+</script>
+
+</body>
+</html>

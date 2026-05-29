@@ -1,0 +1,38 @@
+{
+  "4321ME654325": {
+    "naam": "Muskan khan",
+    "enrollment": "4321ME654325",
+    "branch": "ME",
+    "year": "2",
+    "section": "B",
+    "time": "12:42:28",
+    "date": "2026-05-27"
+  },
+  "1234ME654321": {
+    "naam": "Mohit baba",
+    "enrollment": "1234ME654321",
+    "branch": "ME",
+    "year": "3",
+    "section": "C",
+    "time": "12:42:39",
+    "date": "2026-05-27"
+  },
+  "1234ME654322": {
+    "naam": "Mohit tiwari",
+    "enrollment": "1234ME654322",
+    "branch": "ME",
+    "year": "3",
+    "section": "B",
+    "time": "12:42:45",
+    "date": "2026-05-27"
+  },
+  "4321IT654321": {
+    "naam": "Rohit Kumar",
+    "enrollment": "4321IT654321",
+    "branch": "IT",
+    "year": "3",
+    "section": "C",
+    "time": "12:55:17",
+    "date": "2026-05-27"
+  }
+}

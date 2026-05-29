@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Scanner</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/attendance.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    {% include "navbar.html" %}
+<div class="container">
+    
+
+    <!-- Header -->
+   <!-- Header -->
+    <div class="header">
+        <h1>Attendance Scanner</h1>
+        <p class="subtitle" id="todayDate"></p>
+    </div>
+
+    <!-- Camera Section -->
+    <div class="scan-box">
+
+        <div class="video-wrap">
+            <video id="video" autoplay playsinline></video>
+
+            <!-- Detected student name overlay -->
+            <div class="detect-overlay" id="detectOverlay" style="display:none">
+                <p id="detectedName">Naam</p>
+                <p id="detectedInfo">Branch | Year | Section</p>
+                <p id="detectedConf">Match: 92%</p>
+            </div>
+
+            <div class="flash" id="flash"></div>
+        </div>
+
+        <!-- Status -->
+        <div class="scan-status" id="scanStatus">
+            🔍 Camera shuru ho raha hai...
+        </div>
+
+        <!-- Buttons -->
+        <div class="btn-row">
+            <button class="btn-start" id="startBtn" onclick="startScanner()">
+                ▶ Scanner Shuru Karo
+            </button>
+            <button class="btn-stop" id="stopBtn" onclick="stopScanner()" 
+                style="display:none">
+                ⏹ Band Karo
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Today's Attendance Table -->
+    <div class="attendance-box">
+
+        <div class="attendance-header">
+            <h3>Aaj Ki Attendance</h3>
+            <span class="present-count" id="presentCount">0 Present</span>
+        </div>
+
+        <table class="attendance-table" id="attendanceTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Naam</th>
+                    <th>Enrollment</th>
+                    <th>Branch</th>
+                    <th>Year</th>
+                    <th>Section</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="attendanceBody">
+                <tr>
+                    <td colspan="8" class="empty-msg">
+                        Abhi tak kisi ki attendance nahi hui
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Export button -->
+        <div style="text-align:right; margin-top:12px">
+            <button class="btn-export" onclick="exportCSV()">
+                ⬇ CSV Export Karo
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="/static/attendance.js"></script>
+</body>
+</html>

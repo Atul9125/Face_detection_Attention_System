@@ -1,0 +1,97 @@
+Browser (JS)          Server (Python/OpenCV)
+     |                        |
+     |  Camera kholta hai      |
+     |  Photo leta hai         |
+     |  Base64 mein bhejta hai |
+     |----------------------->|
+     |                        |  OpenCV chehra crop karta hai
+     |                        |  200x200 resize karta hai
+     |                        |  dataset/ mein save karta hai
+     |<-----------------------|
+     |  "Success" milta hai   |
+
+     JS kya karta hai:
+✅ Webcam access karta hai (browser se)
+✅ Video frame capture karta hai
+✅ Movement detect karta hai (pichla frame vs current)
+✅ Flash effect, thumbnails, progress bar dikhata hai
+✅ Photo ko Base64 mein convert karta hai
+✅ Server ko photos bhejta hai
+
+OpenCV kya karta hai:
+✅ Base64 photo ko image mein convert karta hai
+✅ Haar Cascade se chehra dhundhta hai
+✅ Sirf chehra crop karta hai (background hata deta hai)
+✅ 200x200 mein resize karta hai
+✅ Grayscale karta hai (color hatata hai)
+✅ dataset/ folder mein save karta hai
+✅ LBPH model train karta hai
+
+Step 1 — JS
+Webcam se frame liya
+📸 Raw photo: 640x480, color, mirror flip
+
+Step 2 — JS  
+Base64 mein convert kiya
+"data:image/jpeg;base64,/9j/4AAQSkZJRg..."
+(yeh ek long string hai)
+
+Step 3 — JS
+Server ko POST request mein bheja
+
+Step 4 — OpenCV (Python)
+Base64 → bytes → numpy array → image
+Color image mili
+
+Step 5 — OpenCV
+Grayscale kiya (color → black & white)
+Kyun? Haar Cascade grayscale pe better kaam karta hai
+
+Step 6 — OpenCV (Haar Cascade)
+Chehra dhundha — coordinates mila
+x=150, y=80, w=200, h=220
+
+Step 7 — OpenCV
+Sirf chehra crop kiya
+image[80:300, 150:350]
+
+Step 8 — OpenCV
+200x200 resize kiya
+Kyun? LBPH ko same size chahiye
+
+Step 9 — OpenCV
+dataset/Rahul_101/1.jpg save kiya
+
+Attendance scan ke time:
+
+Camera → Chehra detect hua
+              ↓
+        trainer.yml se compare
+              ↓
+        "Label 2 — 89% match"
+              ↓
+        label_map.json dekho
+              ↓
+        "Label 2 = 0202IT211002"
+              ↓
+        students.json dekho
+              ↓
+        "Naam: Rahul, CSE, 3rd Year, Sec-A"
+              ↓
+        Attendance mark karo!
+
+
+File                    Kaam
+students.json       Kaun hai — naam, branch, yeart
+rainer.yml          Chehra kaisa dikhta hai — numbers mein
+label_map.json      Number aur enrollment ka rishta
+
+Cheez                    index.html               attendance.html
+Kaam                Student register karna     Attendance scan karna
+Kab use hota hai  Sirf ek baar — pehli baar    Roz — har din
+Form hota hai     ✅ Naam, Roll No, Branch... ❌ Koi form nahi
+Camera            15 photos leta hai           Live scan karta hai
+Data bhejta hai   Photos + student info        Sirf ek frame
+Server response   "Register hua!"             "Yeh Rahul hai — 92%"
+Table             ❌ Nahi                     ✅ Present students ki list
+JS file           camera.js                    attendance.js

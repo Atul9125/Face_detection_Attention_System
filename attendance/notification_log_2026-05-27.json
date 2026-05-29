@@ -1,0 +1,11 @@
+{
+  "date": "2026-05-27",
+  "time": "14:00:22",
+  "absent_count": 3,
+  "sent_count": 0,
+  "absent_students": [
+    "Amit Kumar",
+    "Nitish Kushwaha",
+    "Mukesh Kumar"
+  ]
+}

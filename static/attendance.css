@@ -1,0 +1,373 @@
+/* Scan box */
+.scan-box {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+/* Video */
+.video-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: #111;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+#video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+/* Detected overlay */
+.detect-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    padding: 20px 16px 14px;
+    color: white;
+    text-align: center;
+}
+
+.detect-overlay #detectedName {
+    font-size: 20px;
+    font-weight: 700;
+    color: #5DCAA5;
+    margin-bottom: 4px;
+}
+
+.detect-overlay #detectedInfo {
+    font-size: 13px;
+    color: #ddd;
+    margin-bottom: 4px;
+}
+
+.detect-overlay #detectedConf {
+    font-size: 12px;
+    color: #aaa;
+}
+
+.flash {
+    position: absolute;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.05s;
+}
+
+.flash.go { opacity: 0.6; }
+
+/* Status */
+.scan-status {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #185FA5;
+    margin-bottom: 14px;
+    min-height: 22px;
+}
+
+/* Buttons */
+.btn-row {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-start {
+    flex: 1;
+    padding: 12px;
+    background: #1D9E75;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-start:hover { background: #0F6E56; }
+
+.btn-stop {
+    flex: 1;
+    padding: 12px;
+    background: transparent;
+    color: #E24B4A;
+    border: 1.5px solid #E24B4A;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-stop:hover { background: #FCEBEB; }
+
+/* Attendance table box */
+.attendance-box {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+.attendance-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.attendance-header h3 {
+    font-size: 16px;
+    color: #333;
+}
+
+.present-count {
+    background: #E1F5EE;
+    color: #0F6E56;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+/* Table */
+.attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.attendance-table th {
+    background: #f5f5f5;
+    padding: 10px 8px;
+    text-align: left;
+    font-weight: 600;
+    color: #555;
+    border-bottom: 1.5px solid #eee;
+}
+
+.attendance-table td {
+    padding: 10px 8px;
+    border-bottom: 0.5px solid #f0f0f0;
+    color: #333;
+}
+
+.attendance-table tr:last-child td {
+    border-bottom: none;
+}
+
+.attendance-table tr.new-entry {
+    animation: highlightRow 1.5s ease;
+}
+
+@keyframes highlightRow {
+    0%   { background: #E1F5EE; }
+    100% { background: transparent; }
+}
+
+.empty-msg {
+    text-align: center;
+    color: #aaa;
+    padding: 30px !important;
+    font-size: 13px;
+}
+
+.status-present {
+    background: #E1F5EE;
+    color: #0F6E56;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-late {
+    background: #FAEEDA;
+    color: #BA7517;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Stats row */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #666;
+}
+
+.stat-total   .stat-number { color: #185FA5; }
+.stat-present .stat-number { color: #1D9E75; }
+.stat-absent  .stat-number { color: #E24B4A; }
+
+/* Filter row */
+.filter-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.filter-select {
+    padding: 8px 12px;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #333;
+    background: white;
+    cursor: pointer;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: #1D9E75;
+}
+
+/* Search box */
+.search-box {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-size: 13px;
+    min-width: 150px;
+}
+
+.search-box:focus {
+    outline: none;
+    border-color: #1D9E75;
+}
+
+/* Export button */
+.btn-export {
+    padding: 8px 18px;
+    background: transparent;
+    border: 1.5px solid #185FA5;
+    color: #185FA5;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-export:hover { background: #E6F1FB; }
+
+/* Manual entry button */
+.btn-manual {
+    padding: 8px 18px;
+    background: transparent;
+    border: 1.5px solid #BA7517;
+    color: #BA7517;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-manual:hover { background: #FAEEDA; }
+
+/* Mobile */
+@media (max-width: 480px) {
+    .stats-row {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+    .stat-number { font-size: 22px; }
+    .filter-row { flex-direction: column; }
+    .attendance-table { font-size: 11px; }
+    .attendance-table th,
+    .attendance-table td { padding: 8px 4px; }
+}
+
+/* Incomplete box */
+.incomplete-box {
+    background: #FAEEDA;
+    border: 1.5px solid #BA7517;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin-top: 16px;
+}
+
+.incomplete-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.incomplete-box h3 {
+    font-size: 16px;
+    color: #633806;
+    margin-bottom: 6px;
+}
+
+.incomplete-box p {
+    font-size: 13px;
+    color: #854F0B;
+    margin-bottom: 10px;
+}
+
+.incomplete-progress {
+    height: 8px;
+    background: #F5D9A8;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 10px 0 6px;
+}
+
+.incomplete-bar {
+    height: 100%;
+    background: #BA7517;
+    border-radius: 4px;
+    transition: width 0.3s;
+}
+
+.incomplete-sub {
+    font-size: 12px;
+    color: #854F0B;
+}
+
+.btn-retry {
+    flex: 1;
+    padding: 11px;
+    background: #BA7517;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-retry:hover { background: #8A5510; }

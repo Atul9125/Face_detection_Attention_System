@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+
+{% include "navbar.html" %}
+
+<div class="container" style="max-width:900px">
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Teacher Dashboard</h1>
+        <p class="subtitle" id="todayDate"></p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-row">
+        <div class="stat-card stat-total">
+            <div class="stat-number" id="totalCount">0</div>
+            <div class="stat-label">Total Registered</div>
+        </div>
+        <div class="stat-card stat-present">
+            <div class="stat-number" id="presentCount">0</div>
+            <div class="stat-label">Aaj Present</div>
+        </div>
+        <div class="stat-card stat-absent">
+            <div class="stat-number" id="absentCount">0</div>
+            <div class="stat-label">Aaj Absent</div>
+        </div>
+        <div class="stat-card stat-late">
+            <div class="stat-number" id="lateCount">0</div>
+            <div class="stat-label">Late Aaye</div>
+        </div>
+    </div>
+
+    <!-- Filter + Search -->
+    <div class="filter-box">
+        <input type="text" class="search-box" id="searchBox"
+            placeholder="🔍 Naam ya Enrollment se dhundho..."
+            oninput="filterTable()">
+
+        <select class="filter-select" id="filterBranch" onchange="filterTable()">
+            <option value="">All Branches</option>
+            <option value="CSE">CSE</option>
+            <option value="IT">IT</option>
+            <option value="ECE">ECE</option>
+            <option value="ME">ME</option>
+            <option value="Civil">Civil</option>
+        </select>
+
+        <select class="filter-select" id="filterYear" onchange="filterTable()">
+            <option value="">All Years</option>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+        </select>
+
+        <select class="filter-select" id="filterSection" onchange="filterTable()">
+            <option value="">All Sections</option>
+            <option value="A">Section A</option>
+            <option value="B">Section B</option>
+            <option value="C">Section C</option>
+        </select>
+
+        <select class="filter-select" id="filterStatus" onchange="filterTable()">
+            <option value="">All Status</option>
+            <option value="present">Present</option>
+            <option value="absent">Absent</option>
+            <option value="late">Late</option>
+        </select>
+    </div>
+
+    <!-- Attendance Table -->
+    <div class="dashboard-box">
+        <div class="dashboard-header">
+            <h3>Aaj Ki Attendance</h3>
+            <div class="header-btns">
+                <button class="btn-manual" onclick="showManualEntry()">
+                    + Manual Entry
+                </button>
+                <button class="btn-export" onclick="exportCSV()">
+                    ⬇ CSV Export
+                </button>
+            </div>
+        </div>
+
+        <table class="attendance-table" id="dashboardTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Naam</th>
+                    <th>Enrollment</th>
+                    <th>Branch</th>
+                    <th>Year</th>
+                    <th>Section</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="dashboardBody">
+                <tr>
+                    <td colspan="9" class="empty-msg">
+                        Loading...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Manual Entry Modal -->
+    <div class="modal-overlay" id="modalOverlay" style="display:none">
+        <div class="modal-box">
+            <h3>Manual Attendance Entry</h3>
+            <p>Student ka Enrollment No dalein:</p>
+            <input type="text" class="name-input" id="manualEnrollment"
+                placeholder="Jaise: 0101CS211001">
+            <p class="error-msg" id="manualError"></p>
+            <div class="btn-row">
+                <button class="btn-cancel" onclick="hideManualEntry()">
+                    Cancel
+                </button>
+                <button class="btn-register" onclick="submitManualEntry()">
+                    ✓ Mark Present
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="/static/dashboard.js"></script>
+<script>
+    document.getElementById('nav-dashboard').classList.add('active');
+</script>
+
+</body>
+</html>
